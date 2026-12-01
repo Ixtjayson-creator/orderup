@@ -6,6 +6,7 @@ export default function Sidebar({
   counts,
   mobileOpen,
   onClose,
+  storageMode = 'file',
 }) {
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: 'grid_view' },
@@ -145,7 +146,7 @@ export default function Sidebar({
           <div className="p-space-sm bg-surface-container-low rounded-lg border border-outline-variant/30">
             <div className="flex items-center justify-between mb-1">
               <span className="font-body-sm text-body-sm text-on-surface font-semibold">
-                Local File DB
+                {storageMode === 'browser' ? 'Browser Storage' : 'Local File DB'}
               </span>
               <span className="inline-flex items-center gap-1 font-label-caps text-[10px] text-tertiary">
                 <span className="w-1.5 h-1.5 rounded-full bg-tertiary" />
@@ -153,7 +154,7 @@ export default function Sidebar({
               </span>
             </div>
             <p className="font-label-numeric text-[11px] text-on-surface-variant">
-              data/db.json
+              {storageMode === 'browser' ? 'localStorage (Static)' : 'data/db.json'}
             </p>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { api } from './api';
+import { api, isBrowserStorageMode } from './api';
 import { computeAnalytics, isDueOrder } from './utils/analytics';
 import Sidebar from './components/Sidebar';
 import Header from './components/Header';
@@ -36,6 +36,7 @@ export default function App() {
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [storageMode, setStorageMode] = useState('file');
 
   const [activeTab, setActiveTab] = useState('dashboard');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -53,6 +54,7 @@ export default function App() {
       const data = await api.getData();
       setOrders(data.orders || []);
       setCustomers(data.customers || []);
+      setStorageMode(isBrowserStorageMode() ? 'browser' : 'file');
     } catch (err) {
       setError(err.message || 'Failed to connect to local database server');
     } finally {
@@ -194,6 +196,7 @@ export default function App() {
         }}
         mobileOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
+        storageMode={storageMode}
       />
 
       <div className="lg:pl-64 flex flex-col min-h-screen">
